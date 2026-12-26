@@ -40,7 +40,7 @@ npm install github:asari194617/slide-theme
 
 ```md
 ---
-theme: asari
+theme: slide-theme
 lang: ja
 htmlAttrs:
   lang: ja
@@ -63,7 +63,17 @@ en: Canary
 最初はリクエストの **10%** を新版に送ります。
 ```
 
-テーマをローカルで試す場合は、このリポジトリで `npm pack` を実行し、発表用プロジェクトで `npm install /path/to/slidev-theme-asari-1.0.0.tgz` を実行してください。
+テーマをローカルで試す場合は、このリポジトリで `npm pack` を実行し、発表用プロジェクトで `npm install /path/to/slide-theme-1.0.0.tgz` を実行してください。
+
+### 既存の `theme: asari` を使う
+
+すでに導入済みのプロジェクトでは、`package.json` の依存名 `slidev-theme-asari` をそのまま使えます。Slidev はこの名前でテーマを見つけるため、スライドの `theme: asari` もそのままで動きます。
+
+旧設定のスライドを新規プロジェクトに持ち込む場合は、発表用プロジェクトで同じテーマを旧名でインストールします。
+
+```sh
+npm install -D slidev-theme-asari@github:asari194617/slide-theme
+```
 
 ### Slidev CLI の依存関係を修正する
 
