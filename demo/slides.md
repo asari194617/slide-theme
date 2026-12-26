@@ -1,5 +1,8 @@
 ---
 theme: ../
+lang: ja
+htmlAttrs:
+  lang: ja
 layout: cover
 chapter: asari / Tech Talk
 en: Release Engineering

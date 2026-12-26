@@ -1,6 +1,10 @@
 <template>
   <div class="slidev-layout asari opening">
     <AsariArt />
-    <section><small>{{ $frontmatter.chapter }}</small><slot /><div>{{ $frontmatter.en }}</div></section>
+    <section :aria-label="$frontmatter.title || '表紙'">
+      <small>{{ $frontmatter.chapter }}</small>
+      <slot />
+      <div lang="en">{{ $frontmatter.en }}</div>
+    </section>
   </div>
 </template>

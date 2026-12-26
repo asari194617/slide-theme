@@ -1,8 +1,11 @@
 :root {
   --asari-blue:#1155cc;
   --asari-ice:#f1faff;
-  --asari-muted:rgb(0 0 0 / 50%);
-  --asari-display:rgb(207 207 207 / 50%);
+  --asari-muted:#757575;
+  --asari-display:#939393;
+  --asari-subtitle:#4169a7;
+  --asari-caption-overlay:rgb(0 0 0 / 65%);
+  --asari-closing-overlay:rgb(17 85 204 / 75%);
   --asari-font:'Inter Variable','Noto Sans JP Variable',sans-serif;
   --asari-x:48px;
   --asari-y:32px;
