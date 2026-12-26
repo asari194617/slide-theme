@@ -1,6 +1,7 @@
 {
   "name": "slidev-theme-asari",
   "version": "1.0.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "slidev demo/slides.md",

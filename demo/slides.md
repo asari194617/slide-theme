@@ -18,7 +18,8 @@ heading: デプロイ前後を比較する
 en: Signals
 ---
 
-変更の影響を確かめるために、応答時間とエラー率を追います。
+変更の影響を確かめるために、公開の前後で\
+応答時間とエラー率の推移を追います。
 
 ::diagram::
 
@@ -42,13 +43,15 @@ en: Canary
 ---
 layout: gallery
 chapter: 02 段階的な公開
-heading: 新版の割合を増やす
+heading: 機器ごとに公開範囲を広げる
 en: Rollout
 ---
 
-<AsariPhoto fit="contain" src="/canary.svg" caption="10%" />
-<AsariPhoto fit="contain" src="/half.svg" caption="50%" />
-<AsariPhoto fit="contain" src="/full.svg" caption="100%" />
+<AsariPhoto fit="contain" src="/canary.svg" alt="" caption="10%" />
+<AsariPhoto fit="contain" src="/half.svg" alt="" caption="50%" />
+<AsariTiles :labels="['電子レンジ', 'ポット', '冷蔵庫', '給水機']">
+  <AsariPhoto src="/workshop.webp" alt="" caption="検証スペース" />
+</AsariTiles>
 
 ---
 layout: rows
@@ -93,15 +96,16 @@ heading: リリースの前に決めておくこと
 en: Checklist
 ---
 
-- 対象ユーザー
-- 観測する指標
-- 観測時間
-- 中止条件
-- 復旧手順
-- 判断する人
+- 最初に公開する<br>ユーザー
+- 応答時間と<br>エラー率
+- 影響を観測する<br>時間
+- 公開を中止する<br>条件
+- 元の版に戻す<br>手順
+- 公開の進行を<br>判断する人
 
 ---
 layout: closing
+photo: /workshop.webp
 ---
 
 # ありがとうございました！

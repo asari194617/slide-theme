@@ -15,6 +15,16 @@ npm run dev
 
 ターミナルに表示されたURLを開き、[demo/slides.md](demo/slides.md) を編集してください。画像は demo/public に置きます。静的サイトを生成するときは `npm run build` を実行します。出力先は dist です。
 
+## 発表の作成例
+
+| 作成例 | 内容 |
+| --- | --- |
+| [傘を借りられる入口へ](examples/umbrella-share/slides.md) | 企画提案をフロー図とチェックリストで紹介 |
+| [最初の一歩が伝わる README](examples/readme-workshop/slides.md) | 勉強会で修正前後の文例を比べ、演習を案内 |
+| [読書会を振り返る](examples/library-report/slides.md) | 活動報告で申込と参加の数字を比較し、次回の対応を共有 |
+
+このリポジトリをクローンし、`npm ci` の後で、たとえば `npm exec -- slidev examples/umbrella-share/slides.md` を実行すると表示できます。テーマを npm でインストールした場合、作成例はパッケージに含まれません。
+
 ## 自分のSlidevプロジェクトで使う
 
 Git が入った環境で、発表用プロジェクトのディレクトリから実行します。npm レジストリへのテーマの公開は不要です。
@@ -61,7 +71,7 @@ en: Canary
 | cover | 表紙 | 本文の # にタイトル、chapter に発表者、en に副題 |
 | overview | 図解 | リード文の後の ::diagram:: に AsariFlow |
 | split | 左右比較 | 左は本文、::right:: 以降が右側 |
-| gallery | 画像一覧 | AsariPhoto を3点 |
+| gallery | 画像一覧 | AsariPhoto を3点、または AsariPhoto を2点と AsariTiles |
 | rows | 2項目の比較 | AsariRow を2組、各組に箇条書き |
 | default | 本文 | ## で小見出し、**太字** で青い強調 |
 | bubbles | キーワード | 箇条書き6件を青い円に配置 |

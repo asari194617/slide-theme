@@ -39,12 +39,13 @@
 .feature h2 {margin:0}
 .feature i {display:grid;place-items:center;width:96px;height:96px;border-radius:24px;background:var(--asari-ice);color:var(--asari-blue)}
 .a-bubbles main ul {position:relative;width:100%;height:100%;padding:0}
-.a-bubbles main li {position:absolute;display:grid;place-content:center;text-align:center;line-height:1.2;font-weight:700;background:var(--asari-blue);color:white;border-radius:50%;width:168.5px;height:168.5px}
+.a-bubbles main li {position:absolute;display:grid;place-items:center;padding-inline:var(--asari-bubble-label-inset);text-align:center;overflow-wrap:anywhere;line-height:1.2;font-weight:700;background:var(--asari-blue);color:white;border-radius:50%;width:168.5px;height:168.5px}
 .a-bubbles li:nth-child(1){left:20.5px;top:23.5px}
 .a-bubbles li:nth-child(2){left:263.5px;top:60.5px}
 .a-bubbles li:nth-child(3){left:569.5px;top:28.5px}
 .a-bubbles li:nth-child(4){left:72px;top:215px}
 .a-bubbles li:nth-child(5){left:401px;top:215px}
 .a-bubbles li:nth-child(6){left:695.5px;top:206px}
+.a-overview main {gap:var(--asari-gap)}
 .a-overview main>section {flex:1;display:grid;align-items:center}
 .asari.closing:not(:has(img)) section {margin:auto;width:100%;background:none;color:var(--asari-blue);height:auto;padding:0}
