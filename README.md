@@ -1,6 +1,6 @@
 # slide-theme
 
-日本語の発表に使える [Slidev](https://sli.dev/) テーマです。章名と見出しを左上に、短い英字を右上に配置します。16:9 のスライドに合わせて、9種類のレイアウトを用意しています。
+日本語の発表に使える [Slidev](https://sli.dev/) テーマです。章名と見出しを左上に、短い装飾英字を右上に配置します。16:9 のスライドに合わせて、9種類のレイアウトを用意しています。
 
 [![表紙、図解、写真、設備ギャラリーなど9種類のレイアウトを斜めに並べたプレビュー](demo/readme-preview.webp)](demo/slides.md)
 
@@ -24,6 +24,7 @@ npm run dev
 | [傘を借りられる入口へ](examples/umbrella-share/slides.md) | 企画提案をフロー図とチェックリストで紹介 |
 | [最初の一歩が伝わる README](examples/readme-workshop/slides.md) | 勉強会で修正前後の文例を比べ、演習を案内 |
 | [読書会を振り返る](examples/library-report/slides.md) | 活動報告で申込と参加の数字を比較し、次回の対応を共有 |
+| [共同作業スペースを案内する](examples/workspace-tour/slides.md) | 写真の上下左右に説明を配置し、設備ギャラリーと Lucide アイコンで利用手順を案内 |
 
 このリポジトリをクローンし、`npm ci` の後で、たとえば `npm exec -- slidev examples/umbrella-share/slides.md` を実行すると表示できます。テーマを npm でインストールした場合、作成例はパッケージに含まれません。
 
@@ -78,7 +79,7 @@ Monaco Editor 0.58.0 に同梱される DOMPurify 3.4.17 の警告は残りま�
 
 ## レイアウト一覧
 
-本文のページでは `chapter` に章名、`heading` に見出し、`en` に短い英字を指定します。各レイアウトの使用例は [デモ](demo/slides.md) に上から順に載せています。
+本文のページでは `chapter` に章名、`heading` に見出し、`en` に短い装飾英字を指定します。読み上げが必要な情報は、見出しか本文に含めてください。各レイアウトの使用例は [デモ](demo/slides.md) に上から順に載せています。
 
 | layout | 用途 | 書き方 |
 | --- | --- | --- |
@@ -155,6 +156,6 @@ descriptionPosition: left
 
 ## カスタマイズ
 
-[styles/tokens.css](styles/tokens.css) に配色と基本寸法、[styles/index.css](styles/index.css) にレイアウトのスタイルがあります。論理サイズは960×540、左右の余白は48px、上下は32pxです。色は #1155CC と #F1FAFF を基調にしています。本文は Inter と Noto Sans JP、装飾英字は Fugaz One です。フォントは npm 依存に含まれます。右上の英字のサイズは `--asari-display-size`、写真の角丸は `--asari-radius` と `--asari-gallery-radius` で調整できます。
+[styles/tokens.css](styles/tokens.css) に配色と基本寸法、[styles/index.css](styles/index.css) にレイアウトのスタイルがあります。論理サイズは960×540、左右の余白は48px、上下は32pxです。色は #1155CC と #F1FAFF を基調にしています。本文は Inter と Noto Sans JP、装飾英字は Fugaz One です。フォントは npm 依存に含まれます。右上の装飾英字は `--asari-display` で色、`--asari-display-size` でサイズを指定できます。写真の角丸は `--asari-radius` と `--asari-gallery-radius` で調整できます。
 
 表紙の装飾は [AsariArt.vue](components/AsariArt.vue)、本文の共通ヘッダーは [AsariFrame.vue](components/AsariFrame.vue) から調整できます。変更後は `npm run build` と画面表示の両方を確認してください。

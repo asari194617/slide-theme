@@ -18,13 +18,13 @@ heading: 起動までの手順を書く
 en: Example
 ---
 
-<AsariRow icon="Monitor" label="修正前">
+<AsariRow icon="FileQuestionMark" label="修正前">
 
 - 「準備できたら起動してください。」
 
 </AsariRow>
 
-<AsariRow icon="CodeXml" label="修正後">
+<AsariRow icon="ListChecks" label="修正後">
 
 - Node.js 24 を用意する
 - `npm ci` を実行する

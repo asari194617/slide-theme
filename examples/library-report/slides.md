@@ -18,14 +18,14 @@ heading: 申込と当日の参加を比べる
 en: Attendance
 ---
 
-<AsariRow icon="Monitor" label="申込は24人">
+<AsariRow icon="ticket" label="申込は24人">
 
 - 受付開始から1週間で満席
 - 初参加の申込は12人
 
 </AsariRow>
 
-<AsariRow icon="Smile" label="当日の参加は20人">
+<AsariRow icon="users-round" label="当日の参加は20人">
 
 - 予約した人のうち4人が欠席
 - 初参加は10人

@@ -22,7 +22,7 @@ en: Pilot
 
 ::diagram::
 
-<AsariFlow :sources="[['PersonStanding','利用者'],['Monitor','貸出記録']]" :results="[['Smile','貸出','入口の傘立てから1本借りる'],['Database','返却','翌日までにどちらかの入口へ戻す']]" />
+<AsariFlow :sources="[['user-round','利用者'],['clipboard-list','貸出記録']]" :results="[['umbrella','貸出','入口の傘立てから1本借りる'],['rotate-ccw','返却','翌日までにどちらかの入口へ戻す']]" />
 
 ---
 layout: bubbles
