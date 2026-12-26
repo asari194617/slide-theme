@@ -1,6 +1,8 @@
-# slidev-theme-asari
+# slide-theme
 
-日本語の発表に使える [Slidev](https://sli.dev/) テーマです。章名と見出しを左上に、短い英字を右上に配置します。16:9 のスライドに合わせて、8種類のレイアウトを用意しています。
+日本語の発表に使える [Slidev](https://sli.dev/) テーマです。章名と見出しを左上に、短い英字を右上に配置します。16:9 のスライドに合わせて、9種類のレイアウトを用意しています。
+
+[![表紙、図解、写真、設備ギャラリーなど9種類のレイアウトを斜めに並べたプレビュー](demo/readme-preview.webp)](demo/slides.md)
 
 ## サンプルを起動する
 
@@ -13,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-ターミナルに表示されたURLを開き、[demo/slides.md](demo/slides.md) を編集してください。画像は demo/public に置きます。静的サイトを生成するときは `npm run build` を実行します。出力先は dist です。
+ターミナルに表示された URL で [デモ](demo/slides.md) を開けます。URL の末尾に `/presenter` を付けると、全12枚のプレゼンターノートを読めます。画像は `demo/public` に置きます。静的サイトを生成するときは `npm run build` を実行します。出力先は `dist` です。
 
 ## 発表の作成例
 
@@ -83,7 +85,8 @@ Monaco Editor 0.58.0 に同梱される DOMPurify 3.4.17 の警告は残りま�
 | cover | 表紙 | 本文の # にタイトル、chapter に発表者、en に副題 |
 | overview | 図解 | リード文の後の ::diagram:: に AsariFlow |
 | split | 左右比較 | 左は本文、::right:: 以降が右側 |
-| gallery | 画像一覧 | AsariPhoto を3点、または AsariPhoto を2点と AsariTiles |
+| gallery | 写真と設備の一覧 | AsariPhoto を3点、または AsariPhoto を2点と AsariTiles |
+| photo | 写真と説明 | photo に画像のパス、本文に説明、descriptionPosition に説明の位置 |
 | rows | 2項目の比較 | AsariRow を2組、各組に箇条書き |
 | default | 本文 | ## で小見出し、**太字** で青い強調 |
 | bubbles | キーワード | 箇条書き6件を青い円に配置 |
@@ -106,13 +109,52 @@ en: Architecture
 <AsariPhoto src="/system.svg" fit="contain" alt="システム構成図" />
 ```
 
-- AsariPhoto は既定で写真を枠いっぱいに切り抜きます。図の全体を見せるには fit="contain" を指定します。caption は任意です。画像が伝える内容を alt に書きます。装飾画像やキャプションだけで同じ内容が伝わる画像には alt="" を指定します。
-- AsariRow の icon は HandFist、Sparkles、Monitor、Smile、Ear、CodeXml から選びます。label に見出しを指定します。
-- AsariFlow の sources は [アイコン名, 名前] を2件、results は [アイコン名, 名前, 説明] を2件渡します。アイコンは PersonStanding、Dumbbell、Smile、Ear、Monitor、CodeXml、Sparkles、Database に対応します。
-- AsariTiles は設備紹介用です。labels に4つの設備名を渡し、下段の写真を子要素に置きます。
+`AsariPhoto` は既定で画像を枠いっぱいに表示します。図の全体を見せる場合は `fit="contain"`、画像が伝える内容は `alt` に指定します。装飾画像やキャプションで同じ内容が伝わる画像には `alt=""` を指定します。
+
+### 写真の周りに説明を置く
+
+`photo` レイアウトでは、本文が写真に添える説明になります。`descriptionPosition` に `top`、`bottom`、`left`、`right` を指定できます。既定は `top` です。写真全体を見せたいときは `fit: contain` を指定します。
+
+```md
+---
+layout: photo
+chapter: 02 検証環境
+heading: 検証スペースの全景
+en: Workspace
+photo: /workshop.webp
+alt: 複数のモニターとテスト機材が並ぶ作業机
+descriptionPosition: left
+---
+
+複数の端末で動作を確認し、確認した環境を記録します。
+```
+
+### 写真と設備タイルを並べる
+
+デモの「検証スペースと共用設備」では、写真2枚と設備タイル4枚、その下の横長写真を `gallery` に並べています。写真の内側に文字を重ねるには `caption` を指定します。`caption-position` で `top`、`bottom`、`left`、`right` を選べます。既定は `bottom` です。
+
+```md
+<AsariPhoto src="/lounge.webp" alt="クッションとひざ掛けのあるソファ" caption="休憩スペース" />
+<AsariPhoto src="/workshop.webp" alt="作業机に並ぶモニター" caption="動作確認用のPC" caption-position="top" />
+<AsariTiles :labels="['電子レンジ', 'ポット', '冷蔵庫', '給水機']" :icons="['microwave', 'waves', 'refrigerator', 'droplet']">
+  <AsariPhoto src="/equipment.webp" alt="ラックのそばに置いたケースとケーブル" caption="予備機材" />
+</AsariTiles>
+```
+
+### Lucide アイコンを使う
+
+[Lucide のアイコン一覧](https://lucide.dev/icons/)から名前を選べます。`book-open` と `BookOpen` のどちらの形式にも対応します。`AsariIcon` はスライドの本文にも直接置けます。アイコン単体で意味を伝える場合は `label` を指定します。
+
+```md
+<AsariIcon name="book-open" :size="32" label="資料を読む" />
+```
+
+- `AsariRow` は `icon` にアイコン名、`label` に見出しを指定します。
+- `AsariFlow` は `sources` に `[アイコン名, 名前]`、`results` に `[アイコン名, 名前, 説明]` をそれぞれ2件渡します。
+- `AsariTiles` は `labels` と同じ順で `icons` を指定します。省略すると既定の設備アイコンが付きます。
 
 ## カスタマイズ
 
-[styles/tokens.css](styles/tokens.css) に配色と基本寸法、[styles/index.css](styles/index.css) にレイアウトのスタイルがあります。論理サイズは960×540、左右の余白は48px、上下は32pxです。色は #1155CC と #F1FAFF を基調にしています。本文は Inter と Noto Sans JP、装飾英字は Fugaz One です。フォントは npm 依存に含まれます。
+[styles/tokens.css](styles/tokens.css) に配色と基本寸法、[styles/index.css](styles/index.css) にレイアウトのスタイルがあります。論理サイズは960×540、左右の余白は48px、上下は32pxです。色は #1155CC と #F1FAFF を基調にしています。本文は Inter と Noto Sans JP、装飾英字は Fugaz One です。フォントは npm 依存に含まれます。右上の英字のサイズは `--asari-display-size`、写真の角丸は `--asari-radius` と `--asari-gallery-radius` で調整できます。
 
 表紙の装飾は [AsariArt.vue](components/AsariArt.vue)、本文の共通ヘッダーは [AsariFrame.vue](components/AsariFrame.vue) から調整できます。変更後は `npm run build` と画面表示の両方を確認してください。

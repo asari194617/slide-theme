@@ -1,11 +1,20 @@
 <script setup>
-import { Microwave, Waves, Refrigerator, GlassWater } from '@lucide/vue'
-defineProps({ labels:Array })
-const icons=[Microwave,Waves,Refrigerator,GlassWater]
+import AsariIcon from './AsariIcon.vue'
+
+defineProps({
+  labels: Array,
+  icons: {
+    type: Array,
+    default: () => ['Microwave', 'Waves', 'Refrigerator', 'GlassWater'],
+  },
+})
 </script>
 <template>
   <div class="tiles">
-    <div v-for="(label,i) in labels" :key="i"><component :is="icons[i]" aria-hidden="true" />{{ label }}</div>
+    <div v-for="(label, index) in labels" :key="index">
+      <AsariIcon v-if="icons[index]" :name="icons[index]" />
+      {{ label }}
+    </div>
     <slot />
   </div>
 </template>

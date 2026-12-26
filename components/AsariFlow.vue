@@ -1,16 +1,20 @@
 <script setup>
-import { PersonStanding, Dumbbell, ChevronRight, Smile, Ear, Monitor, CodeXml, Sparkles, Database } from '@lucide/vue'
-const icons={ PersonStanding,Dumbbell,Smile,Ear,Monitor,CodeXml,Sparkles,Database }
-defineProps({ sources:Array, results:Array })
+import { ChevronRight } from '@lucide/vue'
+import AsariIcon from './AsariIcon.vue'
+
+defineProps({ sources: Array, results: Array })
 </script>
 <template>
   <div class="flow">
-    <div v-for="s in sources" :key="s[1]" class="source"><component :is="icons[s[0]] || Sparkles" :size="148" aria-hidden="true" />{{ s[1] }}</div>
+    <div v-for="[icon, label] in sources" :key="label" class="source">
+      <AsariIcon :name="icon" :size="148" />
+      {{ label }}
+    </div>
     <ChevronRight :size="68" aria-hidden="true" />
     <section>
-      <div v-for="r in results" :key="r[1]" class="result">
-        <component :is="icons[r[0]] || Sparkles" :size="96" aria-hidden="true" />
-        <div><h2>{{ r[1] }}</h2>{{ r[2] }}</div>
+      <div v-for="[icon, label, description] in results" :key="label" class="result">
+        <AsariIcon :name="icon" :size="96" />
+        <div><h2>{{ label }}</h2>{{ description }}</div>
       </div>
     </section>
   </div>
