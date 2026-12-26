@@ -9,24 +9,26 @@ title: 最初の一歩が伝わる README
 # 最初の一歩が伝わる README
 
 ---
-layout: split
+layout: rows
 chapter: 01 文例
 heading: 起動までの手順を書く
-en: Before / After
+en: Example
 ---
 
-## 修正前
+<AsariRow icon="Monitor" label="修正前">
 
-「準備できたら起動してください。」
+- 「準備できたら起動してください。」
 
-::right::
+</AsariRow>
 
-## 修正後
+<AsariRow icon="CodeXml" label="修正後">
 
-1. Node.js 24 を用意する
-2. npm ci を実行する
-3. npm run dev を実行する
-4. 表示された URL を開く
+- Node.js 24 を用意する
+- `npm ci` を実行する
+- `npm run dev` を実行する
+- 表示された URL を開く
+
+</AsariRow>
 
 ---
 layout: default
