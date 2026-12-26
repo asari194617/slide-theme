@@ -33,5 +33,10 @@
     "layouts",
     "styles",
     "AGENTS.md"
-  ]
+  ],
+  "overrides": {
+    "pptxgenjs@4.0.1": {
+      "image-size": "^2.4.0"
+    }
+  }
 }

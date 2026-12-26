@@ -59,6 +59,18 @@ en: Canary
 
 テーマをローカルで試す場合は、このリポジトリで `npm pack` を実行し、発表用プロジェクトで `npm install /path/to/slidev-theme-asari-1.0.0.tgz` を実行してください。
 
+### Slidev CLI の依存関係を修正する
+
+Slidev CLI 53.5.2 をインストールすると、PptxGenJS 4.0.1 経由で脆弱性のある `image-size` 1.2.1 が入ります。発表用プロジェクトで次のコマンドを実行して修正版を使います。npm はインストール先の `package.json` にある `overrides` を適用します。
+
+```sh
+npm pkg set 'overrides[pptxgenjs@4.0.1].image-size=^2.4.0'
+npm install -D @slidev/cli vue github:asari194617/slide-theme
+npm audit
+```
+
+Monaco Editor 0.58.0 に同梱される DOMPurify 3.4.17 の警告は残ります。DOMPurify だけを上書きしても Monaco 内部のコードは更新されないため、Monaco の修正版を含む Slidev CLI のリリースが必要です。[DOMPurify のアドバイザリ 1](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j)、[DOMPurify のアドバイザリ 2](https://github.com/advisories/GHSA-qm7q-q8h9-jg8q)
+
 ## レイアウト一覧
 
 本文のページでは `chapter` に章名、`heading` に見出し、`en` に短い英字を指定します。各レイアウトの使用例は [デモ](demo/slides.md) に上から順に載せています。
