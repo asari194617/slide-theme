@@ -1,0 +1,36 @@
+{
+  "name": "slidev-theme-asari",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "slidev demo/slides.md",
+    "build": "slidev build demo/slides.md --out ../dist"
+  },
+  "devDependencies": {
+    "@iconify-json/carbon": "^1.2.0",
+    "@slidev/cli": "53.5.2",
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/noto-sans-jp": "^6.0.0",
+    "@fontsource/fugaz-one": "^6.0.0",
+    "@lucide/vue": "^1.96.0"
+  },
+  "slidev": {
+    "colorSchema": "light",
+    "defaults": {
+      "canvasWidth": 960,
+      "aspectRatio": "16/9",
+      "fonts": {
+        "provider": "none"
+      }
+    }
+  },
+  "files": [
+    "components",
+    "layouts",
+    "styles",
+    "AGENTS.md"
+  ]
+}

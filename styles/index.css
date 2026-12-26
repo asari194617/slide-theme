@@ -1,0 +1,50 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/noto-sans-jp';
+@import '@fontsource/fugaz-one';
+@import './tokens.css';
+.slidev-layout.asari {
+  width:100%; height:100%; position:relative; overflow:hidden;
+  padding:var(--asari-y) var(--asari-x); background:white; color:black;
+  font:500 var(--asari-body)/1.44 var(--asari-font);
+  display:flex; flex-direction:column; gap:var(--asari-gap);
+}
+.asari :is(h1,h2,p,ul,li,figure,small) {margin:0; padding:0; font:inherit; opacity:1}
+.asari header {height:66px; display:flex; justify-content:space-between; align-items:end; flex:none}
+.asari header small {display:block; color:var(--asari-muted); font:400 18px/25px var(--asari-font); margin-bottom:5px}
+.asari h1 {font-size:var(--asari-title);font-weight:700;line-height:1.2}
+.asari header span {font:64px/46px 'Fugaz One';color:var(--asari-display);white-space:nowrap}
+.asari main {flex:1; min-height:0; display:flex;flex-direction:column;justify-content:center}
+.asari h2 {font-size:24px; font-weight:700;line-height:1.2;margin-bottom:8px}
+.asari p+h2 {margin-top:24px}
+.asari ul {list-style:disc;padding-left:1.45em}
+.asari strong {color:var(--asari-blue)}
+.asari.opening,.asari.closing {background:var(--asari-ice);padding:0}
+.asari .art,.closing>img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.opening section {position:absolute;left:117px;top:222px;max-width:765px}
+.opening small {display:block;line-height:26.5px}
+.asari:is(.opening,.closing) h1 {font:700 48px/69.5px 'Noto Sans JP Variable'}
+.opening section>div {color:var(--asari-blue);opacity:.5;font:500 20px/24px -apple-system,var(--asari-font)}
+.closing section {position:relative;text-align:center;color:white;padding-top:32px;height:178px;background:linear-gradient(var(--asari-blue),transparent)}
+.asari.a-split main,.asari.a-gallery main {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--asari-gap);grid-template-rows:100%}
+.a-split main>div {align-self:center}
+.a-split main>section {display:flex;flex-direction:column;gap:8px}
+.asari figure {flex:1;min-height:0;position:relative;border-radius:var(--asari-radius);overflow:hidden}
+.asari figure img {position:absolute;width:100%;height:100%;object-fit:var(--asari-fit,cover);background:var(--asari-ice)}
+.asari figcaption {position:absolute;bottom:0;width:100%;text-align:center;color:white;background:linear-gradient(transparent,#000a);padding:32px 0 8px}
+.asari.a-gallery main {grid-template-columns:repeat(3,minmax(0,1fr))}
+.a-gallery figure {border-radius:8px}
+.feature {display:grid;grid-template-columns:400px 1fr;align-items:center;flex:1}
+.feature+.feature {border-top:1px solid #e5e5e5}
+.feature>div:first-child {display:flex;align-items:center;gap:16px}
+.feature h2 {margin:0}
+.feature i {display:grid;place-items:center;width:96px;height:96px;border-radius:24px;background:var(--asari-ice);color:var(--asari-blue)}
+.a-bubbles main ul {position:relative;width:100%;height:100%;list-style:none;padding:0}
+.a-bubbles main li {position:absolute;display:grid;place-content:center;text-align:center;line-height:1.2;font-weight:700;background:var(--asari-blue);color:white;border-radius:50%;width:168.5px;height:168.5px}
+.a-bubbles li:nth-child(1){left:20.5px;top:23.5px}
+.a-bubbles li:nth-child(2){left:263.5px;top:60.5px}
+.a-bubbles li:nth-child(3){left:569.5px;top:28.5px}
+.a-bubbles li:nth-child(4){left:72px;top:215px}
+.a-bubbles li:nth-child(5){left:401px;top:215px}
+.a-bubbles li:nth-child(6){left:695.5px;top:206px}
+.a-overview main>section {flex:1;display:grid;align-items:center}
+.asari.closing:not(:has(img)) section {margin:auto;width:100%;background:none;color:var(--asari-blue);height:auto;padding:0}
