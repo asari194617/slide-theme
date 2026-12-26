@@ -1,8 +1,8 @@
 <script setup>
 import { resolveAssetUrl } from '@slidev/client'
 import { computed } from 'vue'
-import AsariFrame from '../components/AsariFrame.vue'
-import AsariPhoto from '../components/AsariPhoto.vue'
+import SlideFrame from '../components/SlideFrame.vue'
+import PhotoCard from '../components/PhotoCard.vue'
 
 const props = defineProps({
   photo: String,
@@ -19,9 +19,9 @@ const descriptionFirst = computed(() => position.value === 'top' || position.val
 </script>
 
 <template>
-  <AsariFrame class="a-photo" :class="`description-${position}`">
+  <SlideFrame class="a-photo" :class="`description-${position}`">
     <div v-if="descriptionFirst" class="photo-description"><slot /></div>
-    <AsariPhoto v-if="photo" :src="resolveAssetUrl(photo)" :alt="alt" :fit="fit" />
+    <PhotoCard v-if="photo" :src="resolveAssetUrl(photo)" :alt="alt" :fit="fit" />
     <div v-if="!descriptionFirst" class="photo-description"><slot /></div>
-  </AsariFrame>
+  </SlideFrame>
 </template>

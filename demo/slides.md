@@ -28,7 +28,7 @@ en: Signals
 
 ::diagram::
 
-<AsariFlow :sources="[['app-window','アプリ'],['Database','データベース']]" :results="[['chart-line','応答時間','遅いリクエストの傾向を見る'],['triangle-alert','エラー率','失敗した割合を集計する']]" />
+<FlowDiagram :sources="[['app-window','アプリ'],['Database','データベース']]" :results="[['chart-line','応答時間','遅いリクエストの傾向を見る'],['triangle-alert','エラー率','失敗した割合を集計する']]" />
 
 <!--
 公開前に、普段の応答時間とエラー率を記録します。公開後も同じ方法で計測し、通常の変動に収まっているかを確かめます。
@@ -47,7 +47,7 @@ en: Canary
 
 ::right::
 
-<AsariPhoto fit="contain" src="/canary.svg" alt="10個の丸のうち1個だけを青で示した図" />
+<PhotoCard fit="contain" src="/canary.svg" alt="10個の丸のうち1個だけを青で示した図" />
 
 <!--
 図の青い丸が新版に送るリクエストです。この例では10%で始めます。
@@ -61,11 +61,11 @@ heading: 検証スペースと共用設備
 en: Equipment
 ---
 
-<AsariPhoto src="/lounge.webp" alt="クッションとひざ掛けのあるソファ" caption="休憩スペース" />
-<AsariPhoto src="/workshop.webp" alt="作業机に並ぶモニター" :caption="'動作確認用のPC\n外部モニター'" caption-position="top" />
-<AsariTiles :labels="['電子レンジ', 'ポット', '冷蔵庫', '給水機']" :icons="['microwave', 'waves', 'refrigerator', 'droplet']">
-  <AsariPhoto src="/equipment.webp" alt="ラックのそばに置いたケースとケーブル" caption="予備機材" />
-</AsariTiles>
+<PhotoCard src="/lounge.webp" alt="クッションとひざ掛けのあるソファ" caption="休憩スペース" />
+<PhotoCard src="/workshop.webp" alt="作業机に並ぶモニター" :caption="'動作確認用のPC\n外部モニター'" caption-position="top" />
+<EquipmentGrid :labels="['電子レンジ', 'ポット', '冷蔵庫', '給水機']" :icons="['microwave', 'waves', 'refrigerator', 'droplet']">
+  <PhotoCard src="/equipment.webp" alt="ラックのそばに置いたケースとケーブル" caption="予備機材" />
+</EquipmentGrid>
 
 <!--
 公開の範囲を広げる前に、検証に使う端末と作業環境を紹介します。
@@ -147,19 +147,19 @@ heading: 次の段階に進めるか
 en: Checks
 ---
 
-<AsariRow icon="Timer" label="応答時間">
+<FeatureRow icon="Timer" label="応答時間">
 
 - 旧版と新版の分布を比べる
 - 遅くなった処理を調べる
 
-</AsariRow>
+</FeatureRow>
 
-<AsariRow icon="circle-alert" label="エラー率">
+<FeatureRow icon="circle-alert" label="エラー率">
 
 - バージョン別に失敗率を比べる
 - 新しい例外の有無を確認する
 
-</AsariRow>
+</FeatureRow>
 
 <!--
 平均値だけで判断せず、一部の処理が極端に遅くなっていないかも見ます。

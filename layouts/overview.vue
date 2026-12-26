@@ -1,6 +1,10 @@
+<script setup>
+import SlideFrame from '../components/SlideFrame.vue'
+</script>
+
 <template>
-  <AsariFrame class="a-overview">
+  <SlideFrame class="a-overview">
     <div><slot /></div>
     <section><slot name="diagram" /></section>
-  </AsariFrame>
+  </SlideFrame>
 </template>

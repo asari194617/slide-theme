@@ -1,1 +1,5 @@
-<template><AsariFrame class="a-rows"><slot /></AsariFrame></template>
+<script setup>
+import SlideFrame from '../components/SlideFrame.vue'
+</script>
+
+<template><SlideFrame class="a-rows"><slot /></SlideFrame></template>

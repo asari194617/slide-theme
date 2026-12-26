@@ -1,6 +1,10 @@
+<script setup>
+import SlideFrame from '../components/SlideFrame.vue'
+</script>
+
 <template>
-  <AsariFrame class="a-split">
+  <SlideFrame class="a-split">
     <div><slot /></div>
     <section><slot name="right" /></section>
-  </AsariFrame>
+  </SlideFrame>
 </template>
