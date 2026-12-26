@@ -1,5 +1,8 @@
 ---
 theme: ../
+lang: ja
+htmlAttrs:
+  lang: ja
 layout: cover
 chapter: asari / Tech Talk
 en: Release Engineering
@@ -44,8 +47,8 @@ heading: 機器ごとに公開範囲を広げる
 en: Rollout
 ---
 
-<AsariPhoto fit="contain" src="/canary.svg" caption="10%" />
-<AsariPhoto fit="contain" src="/half.svg" caption="50%" />
+<AsariPhoto fit="contain" src="/canary.svg" alt="" caption="10%" />
+<AsariPhoto fit="contain" src="/half.svg" alt="" caption="50%" />
 <AsariTiles :labels="['電子レンジ', 'ポット', '冷蔵庫', '給水機']">
   <AsariPhoto src="/workshop.webp" alt="" caption="検証スペース" />
 </AsariTiles>

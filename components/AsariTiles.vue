@@ -5,7 +5,7 @@ const icons=[Microwave,Waves,Refrigerator,GlassWater]
 </script>
 <template>
   <div class="tiles">
-    <div v-for="(label,i) in labels" :key="i"><component :is="icons[i]" />{{ label }}</div>
+    <div v-for="(label,i) in labels" :key="i"><component :is="icons[i]" aria-hidden="true" />{{ label }}</div>
     <slot />
   </div>
 </template>

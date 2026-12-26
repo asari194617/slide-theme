@@ -38,6 +38,9 @@ npm install github:asari194617/slide-theme
 ```md
 ---
 theme: asari
+lang: ja
+htmlAttrs:
+  lang: ja
 layout: cover
 chapter: asari / Tech Talk
 en: Release Engineering
@@ -103,7 +106,7 @@ en: Architecture
 <AsariPhoto src="/system.svg" fit="contain" alt="システム構成図" />
 ```
 
-- AsariPhoto は既定で写真を枠いっぱいに切り抜きます。図の全体を見せるには fit="contain" を指定します。caption は任意です。
+- AsariPhoto は既定で写真を枠いっぱいに切り抜きます。図の全体を見せるには fit="contain" を指定します。caption は任意です。画像が伝える内容を alt に書きます。装飾画像やキャプションだけで同じ内容が伝わる画像には alt="" を指定します。
 - AsariRow の icon は HandFist、Sparkles、Monitor、Smile、Ear、CodeXml から選びます。label に見出しを指定します。
 - AsariFlow の sources は [アイコン名, 名前] を2件、results は [アイコン名, 名前, 説明] を2件渡します。アイコンは PersonStanding、Dumbbell、Smile、Ear、Monitor、CodeXml、Sparkles、Database に対応します。
 - AsariTiles は設備紹介用です。labels に4つの設備名を渡し、下段の写真を子要素に置きます。

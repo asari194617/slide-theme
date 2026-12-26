@@ -1,5 +1,8 @@
 ---
 theme: ../../
+lang: ja
+htmlAttrs:
+  lang: ja
 layout: cover
 chapter: すみれ開発会 / ミニ勉強会
 en: Writing a README

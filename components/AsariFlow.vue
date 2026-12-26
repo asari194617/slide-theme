@@ -5,11 +5,11 @@ defineProps({ sources:Array, results:Array })
 </script>
 <template>
   <div class="flow">
-    <div v-for="s in sources" :key="s[1]" class="source"><component :is="icons[s[0]] || Sparkles" :size="148" />{{ s[1] }}</div>
-    <ChevronRight :size="68" />
+    <div v-for="s in sources" :key="s[1]" class="source"><component :is="icons[s[0]] || Sparkles" :size="148" aria-hidden="true" />{{ s[1] }}</div>
+    <ChevronRight :size="68" aria-hidden="true" />
     <section>
       <div v-for="r in results" :key="r[1]" class="result">
-        <component :is="icons[r[0]] || Sparkles" :size="96" />
+        <component :is="icons[r[0]] || Sparkles" :size="96" aria-hidden="true" />
         <div><h2>{{ r[1] }}</h2>{{ r[2] }}</div>
       </div>
     </section>

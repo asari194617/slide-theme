@@ -1,5 +1,8 @@
 ---
 theme: ../../
+lang: ja
+htmlAttrs:
+  lang: ja
 layout: cover
 chapter: 青葉キャンパス / 企画提案
 en: Umbrella Share

@@ -1,5 +1,8 @@
 ---
 theme: ../../
+lang: ja
+htmlAttrs:
+  lang: ja
 layout: cover
 chapter: 星見図書室 / 活動報告
 en: Reading Event
