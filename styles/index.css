@@ -12,7 +12,7 @@
 .asari header {height:66px; display:flex; justify-content:space-between; align-items:end; flex:none}
 .asari header small {display:block; color:var(--asari-muted); font:400 18px/25px var(--asari-font); margin-bottom:5px}
 .asari h1 {font-size:var(--asari-title);font-weight:700;line-height:1.2}
-.asari header span {font:var(--asari-display-size)/1 'Fugaz One';color:var(--asari-display);white-space:nowrap}
+.asari header span {font:var(--asari-display-size)/var(--asari-display-line-height) 'Fugaz One';color:var(--asari-display);white-space:nowrap}
 .asari main {flex:1; min-height:0; display:flex;flex-direction:column;justify-content:center}
 .asari h2 {font-size:24px; font-weight:700;line-height:1.2;margin-bottom:8px}
 .asari p+h2 {margin-top:24px}
