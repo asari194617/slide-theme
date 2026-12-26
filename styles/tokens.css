@@ -5,13 +5,18 @@
   --asari-display:#939393;
   --asari-subtitle:#4169a7;
   --asari-caption-overlay:rgb(0 0 0 / 65%);
+  --asari-caption-inset:8px;
+  --asari-caption-fade:32px;
   --asari-closing-overlay:rgb(17 85 204 / 75%);
   --asari-font:'Inter Variable','Noto Sans JP Variable',sans-serif;
   --asari-x:48px;
   --asari-y:32px;
   --asari-gap:16px;
   --asari-radius:16px;
+  --asari-gallery-radius:8px;
+  --asari-photo-description-width:28%;
   --asari-body:18px;
   --asari-title:30px;
+  --asari-display-size:48px;
   --asari-bubble-label-inset:16px;
 }
