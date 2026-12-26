@@ -58,7 +58,7 @@ en: Canary
 | cover | 表紙 | 本文の # にタイトル、chapter に発表者、en に副題 |
 | overview | 図解 | リード文の後の ::diagram:: に AsariFlow |
 | split | 左右比較 | 左は本文、::right:: 以降が右側 |
-| gallery | 画像一覧 | AsariPhoto を3点 |
+| gallery | 画像一覧 | AsariPhoto を3点、または AsariPhoto を2点と AsariTiles |
 | rows | 2項目の比較 | AsariRow を2組、各組に箇条書き |
 | default | 本文 | ## で小見出し、**太字** で青い強調 |
 | bubbles | キーワード | 箇条書き6件を青い円に配置 |
