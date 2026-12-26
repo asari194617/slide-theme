@@ -15,6 +15,16 @@ npm run dev
 
 ターミナルに表示されたURLを開き、[demo/slides.md](demo/slides.md) を編集してください。画像は demo/public に置きます。静的サイトを生成するときは `npm run build` を実行します。出力先は dist です。
 
+## 発表の作成例
+
+| 作成例 | 内容 |
+| --- | --- |
+| [傘を借りられる入口へ](examples/umbrella-share/slides.md) | 企画提案をフロー図とチェックリストで紹介 |
+| [最初の一歩が伝わる README](examples/readme-workshop/slides.md) | 勉強会で文例を左右に比較してから演習を案内 |
+| [読書会を振り返る](examples/library-report/slides.md) | 活動報告で申込と参加の数字を比較し、次回の対応を共有 |
+
+このリポジトリをクローンし、`npm ci` の後で、たとえば `npm exec -- slidev examples/umbrella-share/slides.md` を実行すると表示できます。テーマを npm でインストールした場合、作成例はパッケージに含まれません。
+
 ## 自分のSlidevプロジェクトで使う
 
 Git が入った環境で、発表用プロジェクトのディレクトリから実行します。npm レジストリへのテーマの公開は不要です。
