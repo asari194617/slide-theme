@@ -30,11 +30,11 @@ heading: 必要な設備を見つける
 en: Equipment
 ---
 
-<AsariPhoto src="/workshop.webp" alt="作業机に並んだモニター" caption="予約できる作業席" caption-position="top" />
-<AsariPhoto src="/lounge.webp" alt="クッションとひざ掛けがあるソファ" caption="休憩コーナー" />
-<AsariTiles :labels="['電子レンジ', 'ポット', '冷蔵庫', '給水機']" :icons="['microwave', 'Coffee', 'refrigerator', 'droplet']">
-  <AsariPhoto src="/equipment.webp" alt="ラックの下の機材ケースとケーブル" caption="貸出機材" caption-position="right" />
-</AsariTiles>
+<PhotoCard src="/workshop.webp" alt="作業机に並んだモニター" caption="予約できる作業席" caption-position="top" />
+<PhotoCard src="/lounge.webp" alt="クッションとひざ掛けがあるソファ" caption="休憩コーナー" />
+<EquipmentGrid :labels="['電子レンジ', 'ポット', '冷蔵庫', '給水機']" :icons="['microwave', 'Coffee', 'refrigerator', 'droplet']">
+  <PhotoCard src="/equipment.webp" alt="ラックの下の機材ケースとケーブル" caption="貸出機材" caption-position="right" />
+</EquipmentGrid>
 
 ---
 layout: photo
@@ -80,7 +80,7 @@ heading: 最後に確認すること
 en: Checklist
 ---
 
-## <AsariIcon name="clipboard-check" :size="22" class="inline-block align-middle" /> 退出前の確認
+## <SlideIcon name="clipboard-check" :size="22" class="inline-block align-middle" /> 退出前の確認
 
 - 貸出機材とケーブルを棚に戻す
 - モニターの電源を切る

@@ -1,16 +1,7 @@
 <script setup>
-defineProps({
-  src: String,
-  alt: String,
-  caption: String,
-  fit: String,
-  captionPosition: { type: String, default: 'bottom' },
-})
+import PhotoCard from './PhotoCard.vue'
 </script>
 
 <template>
-  <figure :style="{ '--asari-fit': fit }" :data-caption-position="captionPosition">
-    <img :src="src" :alt="alt ?? caption ?? ''" />
-    <figcaption v-if="caption">{{ caption }}</figcaption>
-  </figure>
+  <PhotoCard />
 </template>
