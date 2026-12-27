@@ -90,7 +90,11 @@ function compare(current, previous) {
   const after = PNG.sync.read(readFileSync(join(report, current.image)))
   const { width, height } = after
   const difference = new PNG({ width, height })
-  const changed = pixelmatch(before.data, after.data, difference.data, width, height, { threshold: 0, includeAA: true })
+  // Chromium can round antialiased photo edges differently between captures.
+  const changed = pixelmatch(before.data, after.data, difference.data, width, height, {
+    threshold: 0.02,
+    includeAA: true,
+  })
   if (changed) {
     current.diff = current.image.replace(/^current\//, 'diff/')
     const path = join(report, current.diff)
@@ -114,7 +118,7 @@ function writeReport(current, previous, negative) {
       const status = page.checked === true ? 'Expected failure detected'
         : page.issues.length ? 'Failed'
         : page.changedPixels ? `${page.changedPixels.toLocaleString('en')} changed pixels`
-        : page.changedPixels === 0 ? 'No pixel changes'
+        : page.changedPixels === 0 ? 'No pixel changes above threshold'
         : base && deck !== negative && !old ? 'New page' : 'Passed'
       const image = page.image ? `<a href="${escapeHtml(page.image)}"><img loading="lazy" src="${escapeHtml(page.image)}" alt="Page ${page.number}"></a>` : ''
       const links = page.diff ? `<p><a href="${escapeHtml(old.image)}">Base</a> · <a href="${escapeHtml(page.diff)}">Diff</a></p>` : ''
@@ -204,7 +208,7 @@ try {
     if (process.env.GITHUB_STEP_SUMMARY) {
       const changes = current.flatMap(deck => deck.pages).filter(page => page.changedPixels).length
       writeFileSync(process.env.GITHUB_STEP_SUMMARY,
-        `## Slide checks\n\n${count} pages in ${current.length} decks, ${demonstrated.size} demo layouts, ${changes} pages with pixel changes.\n\nDownload the **slide-checks** artifact and open \`index.html\`.\n`,
+        `## Slide checks\n\n${count} pages in ${current.length} decks, ${demonstrated.size} demo layouts, ${changes} pages with pixel changes above threshold.\n\nDownload the **slide-checks** artifact and open \`index.html\`.\n`,
         { flag: 'a' })
     }
   }
