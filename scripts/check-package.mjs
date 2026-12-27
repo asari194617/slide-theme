@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
@@ -39,6 +39,8 @@ try {
     devDependencies: { '@slidev/cli': theme.devDependencies['@slidev/cli'], vue: theme.devDependencies.vue },
     overrides: theme.overrides,
   }, null, 2))
+  // Seed transitive resolutions while npm installs the tarball into empty node_modules.
+  copyFileSync(join(root, 'package-lock.json'), join(project, 'package-lock.json'))
   execFileSync('npm', ['install', '--prefer-offline', '--no-audit', '--no-fund'], { cwd: project, stdio: 'inherit' })
   const installed = join(project, 'node_modules', theme.name)
   assert.equal(realpathSync(installed), installed, 'Expected an unpacked npm dependency in the isolated project')
