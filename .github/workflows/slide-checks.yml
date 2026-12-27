@@ -58,6 +58,8 @@ jobs:
       - name: Verify the packed theme in a clean project
         if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.browser.outcome == 'success' }}
         working-directory: head
+        env:
+          npm_config_offline: 'true'
         run: npm run check:package
       - name: Upload slide report
         if: ${{ !cancelled() }}
