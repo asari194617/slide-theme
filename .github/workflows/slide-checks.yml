@@ -1,0 +1,68 @@
+name: Slide checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Render slides and verify package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out slides
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: head
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.18.0'
+          cache: npm
+          cache-dependency-path: head/package-lock.json
+      - name: Install dependencies
+        id: install
+        working-directory: head
+        run: npm ci
+      - name: Install Chromium
+        id: browser
+        working-directory: head
+        run: npx playwright install --with-deps chromium
+      - name: Check out PR base
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: base
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Install PR base dependencies
+        if: github.event_name == 'pull_request'
+        working-directory: base
+        run: npm ci
+      - name: Inspect slides in Chromium
+        working-directory: head
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = pull_request ]; then
+            npm run check:slides -- --base ../base
+          else
+            npm run check:slides
+          fi
+      - name: Verify the packed theme in a clean project
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.browser.outcome == 'success' }}
+        working-directory: head
+        run: npm run check:package
+      - name: Upload slide report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: slide-checks
+          path: head/.slide-checks/
+          include-hidden-files: true
