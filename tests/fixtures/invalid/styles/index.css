@@ -1,0 +1,9 @@
+/* Place the label over the heading to exercise geometric collision detection. */
+.slidev-page-2 .asari > header {
+  position: relative;
+}
+.slidev-page-2 .asari > header > span {
+  position: absolute;
+  left: 12rem;
+  bottom: 0;
+}

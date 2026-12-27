@@ -5,11 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "slidev demo/slides.md",
-    "build": "slidev build demo/slides.md --out ../dist"
+    "build": "slidev build demo/slides.md --out ../dist",
+    "check:slides": "node scripts/check-slides.mjs",
+    "check:package": "node scripts/check-package.mjs"
   },
   "devDependencies": {
     "@iconify-json/carbon": "^1.2.0",
     "@slidev/cli": "53.5.2",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0",
+    "sirv": "3.0.2",
     "vue": "^3.5.0"
   },
   "dependencies": {
