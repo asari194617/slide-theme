@@ -11,7 +11,7 @@
   },
   "devDependencies": {
     "@iconify-json/carbon": "^1.2.0",
-    "@slidev/cli": "53.5.2",
+    "@slidev/cli": "54.0.0",
     "pixelmatch": "8.0.0",
     "playwright": "1.66.1",
     "pngjs": "7.0.0",
@@ -39,10 +39,5 @@
     "layouts",
     "styles",
     "AGENTS.md"
-  ],
-  "overrides": {
-    "pptxgenjs@4.0.1": {
-      "image-size": "^2.4.0"
-    }
-  }
+  ]
 }

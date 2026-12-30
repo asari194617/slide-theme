@@ -36,7 +36,7 @@ Git が入った環境で、発表用プロジェクトのディレクトリか�
 npm install github:asari194617/slide-theme
 ```
 
-新規プロジェクトなら先に `npm init -y` と `npm install -D @slidev/cli@53.5.2 vue@3` を実行します。次の内容を slides.md に保存し、`npx slidev slides.md` で起動します。
+新規プロジェクトでは Node.js 22.22.0 以降を使い、先に `npm init -y` と `npm install -D @slidev/cli@54.0.0 vue@3` を実行します。次の内容を slides.md に保存し、`npx slidev slides.md` で起動します。
 
 ```md
 ---
@@ -65,6 +65,8 @@ en: Canary
 
 テーマをローカルで試す場合は、このリポジトリで `npm pack` を実行し、発表用プロジェクトで `npm install /path/to/slide-theme-1.0.0.tgz` を実行してください。
 
+Slidev 54 では Monaco やエクスポートなどの機能は必要に応じて追加します。[Slidev 54 のリリースノート](https://github.com/slidevjs/slidev/releases/tag/v54.0.0)
+
 ### 既存の `theme: asari` を使う
 
 すでに導入済みのプロジェクトでは、`package.json` の依存名 `slidev-theme-asari` をそのまま使えます。Slidev はこの名前でテーマを見つけるため、スライドの `theme: asari` もそのままで動きます。
@@ -75,17 +77,17 @@ en: Canary
 npm install -D slidev-theme-asari@github:asari194617/slide-theme
 ```
 
-### Slidev CLI の依存関係を修正する
+### Slidev CLI 53.5.2 を使い続ける場合
 
 Slidev CLI 53.5.2 をインストールすると、PptxGenJS 4.0.1 経由で脆弱性のある `image-size` 1.2.1 が入ります。発表用プロジェクトで次のコマンドを実行して修正版を使います。npm はインストール先の `package.json` にある `overrides` を適用します。
 
 ```sh
 npm pkg set 'overrides[pptxgenjs@4.0.1].image-size=^2.4.0'
-npm install -D @slidev/cli vue github:asari194617/slide-theme
+npm install -D @slidev/cli@53.5.2 vue@3 github:asari194617/slide-theme
 npm audit
 ```
 
-Monaco Editor 0.58.0 に同梱される DOMPurify 3.4.17 の警告は残ります。DOMPurify だけを上書きしても Monaco 内部のコードは更新されないため、Monaco の修正版を含む Slidev CLI のリリースが必要です。[DOMPurify のアドバイザリ 1](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j)、[DOMPurify のアドバイザリ 2](https://github.com/advisories/GHSA-qm7q-q8h9-jg8q)
+この構成では、Monaco Editor 0.58.0 に同梱される DOMPurify 3.4.17 の警告が残ります。[DOMPurify のアドバイザリ 1](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j)、[DOMPurify のアドバイザリ 2](https://github.com/advisories/GHSA-qm7q-q8h9-jg8q)
 
 ## レイアウト一覧
 
